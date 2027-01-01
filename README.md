@@ -3,6 +3,7 @@
 インストール不要・サーバー処理ゼロ！ユーザーのブラウザ上だけで完結する、**AI自律バグ修復＆自動リリーススタジオ**です。
 
 サイトのURL
+https://moazyaga-bug-repairtours.moazyaga.workers.dev/
 
 ## ✨ 主な特徴
 
