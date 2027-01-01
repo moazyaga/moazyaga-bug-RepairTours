@@ -28,12 +28,12 @@
         };
       };
     })();
-    // PWA Web App Manifest 動的注入
+    // PWA Web App Manifest 動的注入（単一ファイル完結）
     (function() {
       const manifest = {
         name: "もあじゃがバグRepairTool ver,27,1,0",
         short_name: "バグRepairTool",
-        start_url: "./index.html",
+        start_url: location.href,
         display: "standalone",
         background_color: "#0b0f19",
         theme_color: "#0b0f19",
@@ -235,11 +235,11 @@
       </a>
     </div>
     <div class="home-hero">
-      <div class="home-tag" data-i18n="seriesTag">インストール不要・ブラウザ完結のAI自動バグ修復スタジオ ver,27,1,0</div>
+      <div class="home-tag" data-i18n="seriesTag">インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,0</div>
       <div style="font-size:50px; margin-bottom:8px;">🥔🤖🛠️</div>
       <h1 data-i18n="title">もあじゃがバグRepairTool</h1>
       <p data-i18n="homeDesc">
-        インストール不要・ブラウザだけで完結！手元のファイルをアップロードしても、GitHubリポジトリと連携しても使えます。「①ファイルを選ぶ → ②AIと相談・修正指示 → ③実行する」の3ステップだけでAIが自動修復します。
+        インストール不要・index.html 1ファイルだけで完結！手元のファイルをアップロードしても、GitHubリポジトリと連携しても使えます。「①ファイルを選ぶ → ②AIと相談・修正指示 → ③実行する」の3ステップだけでAIが自動修復します。
       </p>
       <button class="launch-btn" onclick="switchView('tool')" data-i18n="launchBtn">
         🚀 新規作成
@@ -470,7 +470,7 @@
       </div>
 
       <label style="margin-top:12px;">実行ログ</label>
-      <div id="logBox" class="log-area">[ver,27,1,0 Ready] ファイルをアップロードするかGitHubリポジトリを指定して「💬 AIと会話する」または「⚡ 今すぐAI修復を実行」を押してください。</div>
+      <div id="logBox" class="log-area">[ver,27,1,0 Ready] index.html 単一ファイルモードで起動しました。ファイルをアップロードするかGitHubリポジトリを指定して実行してください。</div>
     </div>
 
     <!-- 詳細設定（折りたたみ） -->
@@ -614,9 +614,9 @@ let stats = { fixed: 0, released: 0, blocked: 0 };
 const I18N = {
   ja: {
     navHome: "🏠 ホーム", navTool: "🛠️ スタジオ",
-    seriesTag: "インストール不要・ブラウザ完結のAI自動バグ修復スタジオ ver,27,1,0",
+    seriesTag: "インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,0",
     title: "もあじゃがバグRepairTool",
-    homeDesc: "インストール不要・ブラウザだけで完結！手元のファイルをアップロードしても、GitHubリポジトリと連携しても使えます。「①ファイルを選ぶ → ②AIと相談・修正指示 → ③実行する」の3ステップだけでAIが自動修復します。",
+    homeDesc: "インストール不要・index.html 1ファイルだけで完結！手元のファイルをアップロードしても、GitHubリポジトリと連携しても使えます。「①ファイルを選ぶ → ②AIと相談・修正指示 → ③実行する」の3ステップだけでAIが自動修復します。",
     launchBtn: "🚀 新規作成",
     step1Title: "修復するファイルを選ぶ",
     step2Title: "AIとチャットで相談 ＆ 修正指示",
@@ -624,9 +624,9 @@ const I18N = {
   },
   en: {
     navHome: "🏠 Home", navTool: "🛠️ Studio",
-    seriesTag: "Zero-Install Browser AI Bug Repair Studio ver,27,1,0",
+    seriesTag: "Zero-Install Single-File Browser AI Bug Repair Studio ver,27,1,0",
     title: "Morejaga Bug RepairTool",
-    homeDesc: "No installation required! Upload local files directly or connect a GitHub repository. Chat with AI or run automated repairs in 3 simple steps.",
+    homeDesc: "No installation required—everything runs in a single index.html file! Upload local files directly or connect a GitHub repository. Chat with AI or run automated repairs in 3 simple steps.",
     launchBtn: "🚀 Create New",
     step1Title: "Select Files to Repair",
     step2Title: "Chat with AI & Enter Instructions",
@@ -644,9 +644,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   renderHomeSites();
   await refreshExpCount();
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  }
+  // 単一ファイル完結のため外部sw.jsには一切アクセスしない
 
   setInterval(() => {
     const h = document.getElementById("utcNowHint");
@@ -799,7 +797,6 @@ async function pushLocalCodeToGithub() {
 
     const api = `https://${HOST_GH}/repos/${owner}/${repo}`;
 
-    // 送信ファイル一覧を準備（メインコード＋複数アップロードされた関連ファイル）
     const filesToPush = [{ path: mainPath, content: mainContent }];
     if (uploadedFiles.length > 1) {
       for (let i = 1; i < uploadedFiles.length; i++) {
@@ -837,7 +834,6 @@ async function pushLocalCodeToGithub() {
       log(`✅ 「${item.path}」のGitHub登録が完了しました！`);
     }
 
-    // スタジオとホームの一覧へ自動追加
     const list = getRepoList();
     if (!list.includes(htmlRepoUrl)) {
       list.unshift(htmlRepoUrl);
