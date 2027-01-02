@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>もあじゃがバグRepairTool ver,27,1,3 | もあじゃが Apps</title>
-  <meta name="description" content="インストール不要・PWA対応！全30機能搭載のブラウザ完結型AI自律バグ修復＆自動リリーススタジオ ver,27,1,3">
+  <title>もあじゃがバグRepairTool ver,27,1,4 | もあじゃが Apps</title>
+  <meta name="description" content="インストール不要・PWA対応！全30機能搭載のブラウザ完結型AI自律バグ修復＆自動リリーススタジオ ver,27,1,4">
   <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" />
   <meta name="theme-color" content="#0b0f19">
   <script>
@@ -31,7 +31,7 @@
     // PWA Web App Manifest 動的注入（単一ファイル完結）
     (function() {
       const manifest = {
-        name: "もあじゃがバグRepairTool ver,27,1,3",
+        name: "もあじゃがバグRepairTool ver,27,1,4",
         short_name: "バグRepairTool",
         start_url: location.href,
         display: "standalone",
@@ -203,7 +203,7 @@
 <header>
   <div class="header-inner">
     <a href="https://moazyaga-series-home.moazyaga.workers.dev/" class="brand">
-      🥔 もあじゃが Apps <span class="ver-pill" id="headerVerBadge">ver,27,1,3</span>
+      🥔 もあじゃが Apps <span class="ver-pill" id="headerVerBadge">ver,27,1,4</span>
     </a>
     <div class="header-nav">
       <span id="netStatusBadge" class="net-pill">🟢 オンライン</span>
@@ -235,7 +235,7 @@
       </a>
     </div>
     <div class="home-hero">
-      <div class="home-tag" data-i18n="seriesTag">インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,3</div>
+      <div class="home-tag" data-i18n="seriesTag">インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,4</div>
       <div style="font-size:50px; margin-bottom:8px;">🥔🤖🛠️</div>
       <h1 data-i18n="title">もあじゃがバグRepairTool</h1>
       <p data-i18n="homeDesc">
@@ -470,7 +470,7 @@
       </div>
 
       <label style="margin-top:12px;">実行ログ</label>
-      <div id="logBox" class="log-area">[ver,27,1,3 Ready] index.html 単一ファイルモードで起動しました。ファイルをアップロードするかGitHubリポジトリを指定して実行してください。</div>
+      <div id="logBox" class="log-area">[ver,27,1,4 Ready] index.html 単一ファイルモードで起動しました。ファイルをアップロードするかGitHubリポジトリを指定して実行してください。</div>
     </div>
 
     <!-- 詳細設定（折りたたみ） -->
@@ -499,9 +499,14 @@
               <option value="openrouter-high">OpenRouter (Nemotron 3.5 Super VL 無料)</option>
               <option value="offline">📴 オフライン待機（復帰時に自動同期）</option>
             </select>
+            <p class="help-tip">Pollinationsはキー不要です。長いHTML / JS / CSSは約10,500文字ごとに分割し、順番に修復します。</p>
             <div id="customApiKeyBox" class="hidden">
               <label>カスタムAPIキー（Gemini / OpenAI / OpenRouter）</label>
               <input type="password" id="customAiKey" placeholder="AIza... / sk-... / sk-or-..." oninput="autoSaveAll()">
+              <div id="openrouterModelBox" class="hidden">
+                <label for="openrouterModel">OpenRouter モデルID（モデルによっては有料です）</label>
+                <input type="text" id="openrouterModel" value="nvidia/nemotron-3.5-super-vl:free" oninput="autoSaveAll()">
+              </div>
             </div>
             <div id="openrouterPrivacyNotice" class="hidden" style="background:rgba(245,158,11,0.12); border:1px solid var(--primary); color:var(--text); padding:10px 12px; border-radius:10px; margin-top:6px; font-size:12px;">
               OpenRouter を選ぶと、プロンプトや修復対象のコードが外部サービスへ送信されます。無料モデルのデータ取り扱いを確認し、APIキー・GitHubトークン・個人情報・非公開コードなどの機密情報をプロンプトに含めないでください。APIキーはプロンプト本文ではなく認証ヘッダーで送信されますが、このアプリではブラウザーの localStorage に保存されます。
@@ -554,7 +559,7 @@
           <div class="sub-panel">
             <label>🏷️ バージョン番号 ＆ 完了通知</label>
             <label>次回リリースバージョン（カンマ区切り自動カウントアップ）</label>
-            <input type="text" id="nextVersionInput" value="ver,27,1,3" oninput="autoSaveAll()">
+            <input type="text" id="nextVersionInput" value="ver,27,1,4" oninput="autoSaveAll()">
             <label>Discord Webhook 通知URL（任意）</label>
             <input type="text" id="discordWebhook" placeholder="https://discord.com/api/webhooks/..." oninput="autoSaveAll()">
           </div>
@@ -580,7 +585,7 @@
 
 <div style="text-align:center; color:var(--muted); font-size:12px; padding:18px 0;">
   <div><a href="https://moazyaga-series-home.moazyaga.workers.dev/" style="color:var(--primary); text-decoration:none; font-weight:700;">← もあじゃがシリーズ ホームへ戻る</a></div>
-  <div style="margin-top:4px;">© もあじゃがシリーズ / Morejaga Series — <span id="footerVerText">ver,27,1,3</span></div>
+  <div style="margin-top:4px;">© もあじゃがシリーズ / Morejaga Series — <span id="footerVerText">ver,27,1,4</span></div>
 </div>
 
 <script>
@@ -619,7 +624,7 @@ let stats = { fixed: 0, released: 0, blocked: 0 };
 const I18N = {
   ja: {
     navHome: "🏠 ホーム", navTool: "🛠️ スタジオ",
-    seriesTag: "インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,3",
+    seriesTag: "インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,4",
     title: "もあじゃがバグRepairTool",
     homeDesc: "インストール不要・index.html 1ファイルだけで完結！手元のファイルをアップロードしても、GitHubリポジトリと連携しても使えます。「①ファイルを選ぶ → ②AIと相談・修正指示 → ③実行する」の3ステップだけでAIが自動修復します。",
     launchBtn: "🚀 新規作成",
@@ -629,7 +634,7 @@ const I18N = {
   },
   en: {
     navHome: "🏠 Home", navTool: "🛠️ Studio",
-    seriesTag: "Zero-Install Single-File Browser AI Bug Repair Studio ver,27,1,3",
+    seriesTag: "Zero-Install Single-File Browser AI Bug Repair Studio ver,27,1,4",
     title: "Morejaga Bug RepairTool",
     homeDesc: "No installation required—everything runs in a single index.html file! Upload local files directly or connect a GitHub repository. Chat with AI or run automated repairs in 3 simple steps.",
     launchBtn: "🚀 Create New",
@@ -659,6 +664,7 @@ window.addEventListener("DOMContentLoaded", async () => {
 
   document.getElementById("aiEngineMode").addEventListener("change", (e) => {
     document.getElementById("customApiKeyBox").classList.toggle("hidden", !e.target.value.startsWith("gemini") && !e.target.value.startsWith("openai") && !e.target.value.startsWith("openrouter"));
+    document.getElementById("openrouterModelBox").classList.toggle("hidden", !e.target.value.startsWith("openrouter"));
     document.getElementById("openrouterPrivacyNotice").classList.toggle("hidden", !e.target.value.startsWith("openrouter"));
   });
   if (navigator.onLine) processOfflineQueue();
@@ -778,7 +784,7 @@ async function pushLocalCodeToGithub() {
         headers,
         body: JSON.stringify({
           name: newName,
-          description: "Created by Morejaga Bug RepairTool ver,27,1,3",
+          description: "Created by Morejaga Bug RepairTool ver,27,1,4",
           auto_init: false,
           private: false
         })
@@ -825,7 +831,7 @@ async function pushLocalCodeToGithub() {
 
       const encoded = btoa(unescape(encodeURIComponent(item.content)));
       const bodyPayload = {
-        message: `${existingSha ? "update" : "add"}: ${item.path} via Morejaga RepairTool ver,27,1,3`,
+        message: `${existingSha ? "update" : "add"}: ${item.path} via Morejaga RepairTool ver,27,1,4`,
         content: encoded
       };
       if (existingSha) bodyPayload.sha = existingSha;
@@ -1139,6 +1145,7 @@ function autoSaveAll() {
     nextVersionInput: document.getElementById("nextVersionInput").value,
     aiEngineMode: document.getElementById("aiEngineMode").value,
     customAiKey: document.getElementById("customAiKey").value,
+    openrouterModel: document.getElementById("openrouterModel").value,
     minKeepRatio: document.getElementById("minKeepRatio").value,
     protectedWords: document.getElementById("protectedWords").value,
     discordWebhook: document.getElementById("discordWebhook").value,
@@ -1161,7 +1168,7 @@ function restoreAllState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return;
     const d = JSON.parse(raw);
-    ["repoUrls","targetPaths","contextPaths","chatInstruction","ghToken","deployMode","nextVersionInput","aiEngineMode","customAiKey","minKeepRatio","protectedWords","discordWebhook","scheduleType","intervalMin","utcHour","utcMinute","autoStopMin"].forEach(k => {
+    ["repoUrls","targetPaths","contextPaths","chatInstruction","ghToken","deployMode","nextVersionInput","aiEngineMode","customAiKey","openrouterModel","minKeepRatio","protectedWords","discordWebhook","scheduleType","intervalMin","utcHour","utcMinute","autoStopMin"].forEach(k => {
       if (d[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = d[k];
     });
     if (Array.isArray(d.offlineSyncQueue)) {
@@ -1186,6 +1193,7 @@ function restoreAllState() {
     renderHomeSites();
     const aiEngine = document.getElementById("aiEngineMode").value;
     document.getElementById("customApiKeyBox").classList.toggle("hidden", !aiEngine.startsWith("gemini") && !aiEngine.startsWith("openai") && !aiEngine.startsWith("openrouter"));
+    document.getElementById("openrouterModelBox").classList.toggle("hidden", !aiEngine.startsWith("openrouter"));
     document.getElementById("openrouterPrivacyNotice").classList.toggle("hidden", !aiEngine.startsWith("openrouter"));
   } catch (e) {}
 }
@@ -1494,10 +1502,15 @@ async function performAutonomousWebResearch(userPrompt, codeSnippet, token) {
   return researchNotes.length ? "\n" + researchNotes.join("\n") : "";
 }
 
-async function callAiEngine(prompt, engineOverride = null) {
+async function callAiEngine(prompt, engineOverride = null, { preserveWhitespace = false } = {}) {
   const engine = engineOverride || document.getElementById("aiEngineMode").value;
   const key = document.getElementById("customAiKey").value.trim();
+  let openRouterModel = "";
   let r;
+
+  if (!engine.startsWith("gemini") && !engine.startsWith("openai") && !engine.startsWith("openrouter") && prompt.length > 15000) {
+    throw new Error(`Pollinations の入力上限を超えました（${prompt.length.toLocaleString()} / 15,000文字）。長いファイルは自動分割で修復してください。`);
+  }
 
   if (engine.startsWith("gemini")) {
     if (!key) throw new Error("Gemini APIキーを入力してください");
@@ -1515,11 +1528,15 @@ async function callAiEngine(prompt, engineOverride = null) {
     });
   } else if (engine.startsWith("openrouter")) {
     if (!key) throw new Error("OpenRouter APIキーを入力してください");
+    openRouterModel = document.getElementById("openrouterModel").value.trim() || "nvidia/nemotron-3.5-super-vl:free";
+    if (openRouterModel === "nvidia/nemotron-3.5-super-vl:free" && prompt.length > 16000) {
+      throw new Error(`OpenRouter の入力上限を超えました（${openRouterModel}、入力 ${prompt.length.toLocaleString()} 文字）。無料モデルは1回あたり約16,000文字が上限です。対象ファイルや指示を小さくするか、より大きな入力に対応したモデルIDへ変更してください。`);
+    }
     r = await safeFetch("https://openrouter.ai/api/v1/chat/completions", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
       body: JSON.stringify({
-        model: "nvidia/nemotron-3.5-super-vl:free",
+        model: openRouterModel,
         messages: [{ role: "user", content: prompt }]
       })
     });
@@ -1533,6 +1550,17 @@ async function callAiEngine(prompt, engineOverride = null) {
 
   const raw = await r.text();
   if (!r.ok) {
+    if (r.status === 413 && engine.startsWith("openrouter")) {
+      let apiMessage = "";
+      try {
+        const errorData = JSON.parse(raw);
+        apiMessage = errorData?.error?.message || "";
+      } catch (e) {}
+      const modelHint = openRouterModel.endsWith(":free")
+        ? "無料モデルは1回あたり約16,000文字が上限です。"
+        : "選択中モデルまたは提供元の入力上限を超えています。";
+      throw new Error(`OpenRouter の入力上限を超えました（${openRouterModel}、入力 ${prompt.length.toLocaleString()} 文字）。${modelHint}対象ファイルや指示を小さくするか、より大きな入力に対応したモデルIDへ変更してください。${apiMessage ? ` 詳細: ${apiMessage}` : ""}`);
+    }
     throw new Error(`AI応答エラー (HTTP ${r.status}): ${raw.slice(0, 180)}`);
   }
 
@@ -1540,7 +1568,7 @@ async function callAiEngine(prompt, engineOverride = null) {
   try {
     d = JSON.parse(raw);
   } catch (e) {
-    if (raw.trim()) return raw.trim();
+    if (raw.trim()) return preserveWhitespace ? raw : raw.trim();
     throw new Error("AIからの応答が空でした");
   }
 
@@ -1549,10 +1577,135 @@ async function callAiEngine(prompt, engineOverride = null) {
     d?.candidates?.[0]?.content?.parts?.[0]?.text ??
     d?.output_text;
 
-  if (typeof text === "string" && text.trim()) return text.trim();
+  if (typeof text === "string" && text.trim()) return preserveWhitespace ? text : text.trim();
 
   const apiErr = d?.error?.message || (typeof d?.error === "string" ? d.error : "");
   throw new Error("AI応答の形式が想定外です: " + (apiErr || raw.slice(0, 180)));
+}
+
+const POLLINATIONS_PROMPT_LIMIT = 15000;
+const REPAIR_CHUNK_TARGET = 10500;
+
+function splitTextForRepair(text, maxChars, preferHtmlBoundaries = false) {
+  if (!text.length) return [""];
+  const chunks = [];
+  let start = 0;
+  while (start < text.length) {
+    let end = Math.min(start + maxChars, text.length);
+    if (end < text.length) {
+      let boundary = text.lastIndexOf("\n", end - 1);
+      if (preferHtmlBoundaries) boundary = Math.max(boundary, text.lastIndexOf(">", end - 1));
+      if (boundary >= start) end = boundary + 1;
+    }
+    if (end <= start) end = Math.min(start + maxChars, text.length);
+    chunks.push(text.slice(start, end));
+    start = end;
+  }
+  return chunks;
+}
+
+function extractInlineHtmlRepairBlocks(html) {
+  const blocks = [];
+  const tagPattern = /(<(script|style)\b((?:"[^"]*"|'[^']*'|[^'">])*)>)([\s\S]*?)(<\/\2\s*>)/gi;
+  let skeleton = "";
+  let lastIndex = 0;
+  let match;
+  while ((match = tagPattern.exec(html)) !== null) {
+    const [, openTag, tagName, attributes, body, closeTag] = match;
+    if (/\bsrc(?:\s|=|$)/i.test(attributes) || !body) continue;
+    let placeholder = `__MOREJAGA_INLINE_REPAIR_${blocks.length}__`;
+    while (html.includes(placeholder)) placeholder += "_";
+    skeleton += html.slice(lastIndex, match.index) + openTag + placeholder + closeTag;
+    lastIndex = tagPattern.lastIndex;
+    blocks.push({ placeholder, tagName: tagName.toLowerCase(), content: body });
+  }
+  skeleton += html.slice(lastIndex);
+  return { skeleton, blocks };
+}
+
+function countOccurrences(text, search) {
+  return text.split(search).length - 1;
+}
+
+function stripRepairCodeFences(text) {
+  const match = text.match(/^\s*```[^\r\n]*\r?\n([\s\S]*?)\r?\n```\s*$/);
+  return match ? match[1] : text;
+}
+
+async function repairCodeWithAutoChunk(source, path, instructions, supplementalContext, engine) {
+  const isPollinations = !engine.startsWith("gemini") && !engine.startsWith("openai") && !engine.startsWith("openrouter");
+  const fullPrompt = `${instructions}${supplementalContext}\n【対象コード(${path})】\n${source}`;
+  if (!isPollinations) return callAiEngine(fullPrompt, engine);
+  if (source.length <= REPAIR_CHUNK_TARGET && fullPrompt.length <= POLLINATIONS_PROMPT_LIMIT) {
+    return callAiEngine(fullPrompt, engine);
+  }
+
+  const compactPrompt = `${instructions}\n【対象コード(${path})】\n${source}`;
+  if (source.length <= REPAIR_CHUNK_TARGET) {
+    if (supplementalContext) log("ℹ️ Pollinationsの文字数上限に合わせ、任意の検索・履歴・参考情報を省略しました。");
+    return callAiEngine(compactPrompt, engine);
+  }
+
+  if (supplementalContext) {
+    log("ℹ️ 大きなファイルの分割修復では、任意の検索・履歴・参考情報を省略し、修復指示と対象コードを優先します。");
+  }
+
+  const htmlFile = /\.html?$/i.test(path);
+  const htmlParts = htmlFile ? extractInlineHtmlRepairBlocks(source) : { skeleton: source, blocks: [] };
+  const segments = [{ label: htmlFile ? "HTML骨組み" : path, content: htmlParts.skeleton }];
+  htmlParts.blocks.forEach((block, index) => {
+    segments.push({ label: `inline ${block.tagName} #${index + 1}`, content: block.content });
+  });
+
+  const chunkDirective = "\n【分割片の修復】これはファイルの一部分です。断片外のコードを追加せず、この部分の修復済みコードだけを出力してください。説明やMarkdownフェンスは不要です。";
+  const chunks = [];
+  for (const segment of segments) {
+    const headerReserve = `${instructions}${chunkDirective}\n【対象:${path} / ${segment.label} / 999999/999999】\n`.length;
+    const chunkLimit = Math.min(REPAIR_CHUNK_TARGET, POLLINATIONS_PROMPT_LIMIT - headerReserve);
+    if (chunkLimit < 1) {
+      throw new Error("Pollinations の文字数上限内に修復指示を収められません。指示を短くして再実行してください。");
+    }
+    const parts = splitTextForRepair(segment.content, chunkLimit, htmlFile && segment.label === "HTML骨組み");
+    parts.forEach((content, index) => chunks.push({
+      ...segment,
+      content,
+      endsWithNewline: content.endsWith("\n")
+    }));
+  }
+
+  const repairedSegments = new Map();
+  let chunkIndex = 0;
+  for (const segment of segments) {
+    const segmentChunks = chunks.filter(chunk => chunk.label === segment.label);
+    let repairedContent = "";
+    for (let index = 0; index < segmentChunks.length; index++) {
+      const chunk = segmentChunks[index];
+      chunkIndex++;
+      const prompt = `${instructions}${chunkDirective}\n【対象:${path} / ${segment.label} / ${index + 1}/${segmentChunks.length}】\n${chunk.content}`;
+      if (prompt.length > POLLINATIONS_PROMPT_LIMIT) {
+        throw new Error(`Pollinations への分割リクエストが上限を超えました（${prompt.length.toLocaleString()}文字）。指示を短くして再実行してください。`);
+      }
+      log(`🧩 分割修復中: ${segment.label} (${index + 1}/${segmentChunks.length})・全体 ${chunkIndex}/${chunks.length}`);
+      let repairedChunk = stripRepairCodeFences(await callAiEngine(prompt, engine, { preserveWhitespace: true }));
+      if (!repairedChunk.trim()) throw new Error(`${segment.label} の分割応答が空だったため、全体の修復を中止しました。`);
+      if (chunk.endsWithNewline && index < segmentChunks.length - 1 && !repairedChunk.endsWith("\n")) {
+        repairedChunk += "\n";
+      }
+      repairedContent += repairedChunk;
+    }
+    repairedSegments.set(segment.label, repairedContent);
+  }
+
+  let repaired = repairedSegments.get(segments[0].label) || "";
+  for (let index = 0; index < htmlParts.blocks.length; index++) {
+    const block = htmlParts.blocks[index];
+    if (countOccurrences(repaired, block.placeholder) !== 1) {
+      throw new Error(`HTML内のinline ${block.tagName} #${index + 1} の位置を保てなかったため、全体の修復を中止しました。`);
+    }
+    const repairedBlock = repairedSegments.get(`inline ${block.tagName} #${index + 1}`);
+    repaired = repaired.replace(block.placeholder, repairedBlock);
+  }
+  return repaired;
 }
 
 function validateSafeCode(orig, fixed, path, customMinRatio = null) {
@@ -1625,7 +1778,7 @@ async function notifyWebhook(msg) {
   try {
     await fetch(wh, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: "🥔 **もあじゃがバグRepairTool ver,27,1,3**: " + msg })
+      body: JSON.stringify({ content: "🥔 **もあじゃがバグRepairTool ver,27,1,4**: " + msg })
     });
   } catch (e) {}
 }
@@ -1673,8 +1826,9 @@ async function runUploadedFileCycle() {
     log(`🤖 AIがコードを修復中...`);
     let fixed = "", errFeedback = "", passed = false;
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
-      const prompt = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${memText}${expHints}${webHints}${ctxText}\n${errFeedback ? "【前回エラー修正要求】" + errFeedback + "\n" : ""}【対象コード(${path})】\n${orig}`;
-      fixed = (await callAiEngine(prompt, engine)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
+      const instructions = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${errFeedback ? "\n【前回エラー修正要求】" + errFeedback : ""}`;
+      const supplementalContext = `${memText}${expHints}${webHints}${ctxText}`;
+      fixed = (await repairCodeWithAutoChunk(orig, path, instructions, supplementalContext, engine)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
 
       const blockReason = validateSafeCode(orig, fixed, path);
       if (!blockReason) { passed = true; break; }
@@ -1773,8 +1927,9 @@ async function runSingleSiteCycle(queuedTask = null) {
       log(`🤖 AIがコードを修復中...`);
       let fixed = "", errFeedback = "", passed = false;
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
-        const prompt = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${memText}${expHints}${webHints}${ctxText}\n${errFeedback ? "【前回エラー修正要求】" + errFeedback + "\n" : ""}【対象コード(${path})】\n${orig}`;
-        fixed = (await callAiEngine(prompt, engine)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
+        const instructions = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${errFeedback ? "\n【前回エラー修正要求】" + errFeedback : ""}`;
+        const supplementalContext = `${memText}${expHints}${webHints}${ctxText}`;
+        fixed = (await repairCodeWithAutoChunk(orig, path, instructions, supplementalContext, engine)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
 
         saveCheckpoint("VERIFY", { targetUrl, path });
         const blockReason = validateSafeCode(orig, fixed, path);
@@ -1812,7 +1967,7 @@ async function runSingleSiteCycle(queuedTask = null) {
         const branch = "ai-fix-" + Date.now();
         await safeFetch(`${api}/git/refs`, { method: "POST", headers, body: JSON.stringify({ ref: "refs/heads/" + branch, sha: mainRef.object.sha }) });
         await safeFetch(`${api}/contents/${path}`, { method: "PUT", headers, body: JSON.stringify({ message: `fix: ${path} via Morejaga RepairTool`, content: encoded, sha: fd.sha, branch }) });
-        const prRes = await safeFetch(`${api}/pulls`, { method: "POST", headers, body: JSON.stringify({ title: `🤖 AI Auto-Fix: ${path}`, head: branch, base: "main", body: "もあじゃがバグRepairTool ver,27,1,3 による自動修復PR" }) });
+        const prRes = await safeFetch(`${api}/pulls`, { method: "POST", headers, body: JSON.stringify({ title: `🤖 AI Auto-Fix: ${path}`, head: branch, base: "main", body: "もあじゃがバグRepairTool ver,27,1,4 による自動修復PR" }) });
         const pr = await prRes.json();
         log(`🌿 専用ブランチとPR(#${pr.number})を作成しました。`);
         if (autoApproved && pr.number) {
@@ -1827,7 +1982,7 @@ async function runSingleSiteCycle(queuedTask = null) {
       if (activeIssueNumber && (deployMode === "direct" || autoApproved)) {
         await safeFetch(`${api}/issues/${activeIssueNumber}/comments`, {
           method: "POST", headers,
-          body: JSON.stringify({ body: `🤖 「もあじゃがバグRepairTool ver,27,1,3」により \`${path}\` の自動修復＆リリースが完了しました。` })
+          body: JSON.stringify({ body: `🤖 「もあじゃがバグRepairTool ver,27,1,4」により \`${path}\` の自動修復＆リリースが完了しました。` })
         });
         log(`💬 Issue #${activeIssueNumber} に解決完了コメントを投稿しました。`);
         activeIssueNumber = null;
@@ -1889,9 +2044,9 @@ async function selfRepairCurrentApp() {
   }
   log("🧬 このツール自身の自己修復を開始します...");
   const origHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  const prompt = `あなたは「もあじゃがバグRepairTool」の自己進化AIです。以下のHTML全体の機能を維持しつつ、指示に従って改善した完全なHTMLのみを出力してください。\n【指示】${userChat || "内部処理の最適化とバグ修正"}\n【現在のHTML】\n${origHtml}`;
+  const instructions = `あなたは「もあじゃがバグRepairTool」の自己進化AIです。以下のHTML全体の機能を維持しつつ、指示に従って改善した完全なHTMLのみを出力してください。\n【指示】${userChat || "内部処理の最適化とバグ修正"}`;
   try {
-    const fixedHtml = (await callAiEngine(prompt, document.getElementById("aiEngineMode").value)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
+    const fixedHtml = (await repairCodeWithAutoChunk(origHtml, "index.html", instructions, "", document.getElementById("aiEngineMode").value)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
     const gateErr = validateSafeCode(origHtml, fixedHtml, "index.html", 0.70);
     if (gateErr) { log("🛡️ 自己修復を中止しました: " + gateErr); return; }
     const requiredIds = ["homeView", "toolView", "logBox", "repoUrls", "chatInstruction"];
