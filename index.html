@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>もあじゃがバグRepairTool ver,27,1,0 | もあじゃが Apps</title>
-  <meta name="description" content="インストール不要・PWA対応！全30機能搭載のブラウザ完結型AI自律バグ修復＆自動リリーススタジオ ver,27,1,0">
+  <title>もあじゃがバグRepairTool ver,27,1,2 | もあじゃが Apps</title>
+  <meta name="description" content="インストール不要・PWA対応！全30機能搭載のブラウザ完結型AI自律バグ修復＆自動リリーススタジオ ver,27,1,2">
   <meta name="msvalidate.01" content="YOUR_BING_VERIFICATION_CODE" />
   <meta name="theme-color" content="#0b0f19">
   <script>
@@ -31,7 +31,7 @@
     // PWA Web App Manifest 動的注入（単一ファイル完結）
     (function() {
       const manifest = {
-        name: "もあじゃがバグRepairTool ver,27,1,0",
+        name: "もあじゃがバグRepairTool ver,27,1,2",
         short_name: "バグRepairTool",
         start_url: location.href,
         display: "standalone",
@@ -203,7 +203,7 @@
 <header>
   <div class="header-inner">
     <a href="https://moazyaga-series-home.moazyaga.workers.dev/" class="brand">
-      🥔 もあじゃが Apps <span class="ver-pill" id="headerVerBadge">ver,27,1,0</span>
+      🥔 もあじゃが Apps <span class="ver-pill" id="headerVerBadge">ver,27,1,2</span>
     </a>
     <div class="header-nav">
       <span id="netStatusBadge" class="net-pill">🟢 オンライン</span>
@@ -235,7 +235,7 @@
       </a>
     </div>
     <div class="home-hero">
-      <div class="home-tag" data-i18n="seriesTag">インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,0</div>
+      <div class="home-tag" data-i18n="seriesTag">インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,2</div>
       <div style="font-size:50px; margin-bottom:8px;">🥔🤖🛠️</div>
       <h1 data-i18n="title">もあじゃがバグRepairTool</h1>
       <p data-i18n="homeDesc">
@@ -470,7 +470,7 @@
       </div>
 
       <label style="margin-top:12px;">実行ログ</label>
-      <div id="logBox" class="log-area">[ver,27,1,0 Ready] index.html 単一ファイルモードで起動しました。ファイルをアップロードするかGitHubリポジトリを指定して実行してください。</div>
+      <div id="logBox" class="log-area">[ver,27,1,2 Ready] index.html 単一ファイルモードで起動しました。ファイルをアップロードするかGitHubリポジトリを指定して実行してください。</div>
     </div>
 
     <!-- 詳細設定（折りたたみ） -->
@@ -550,7 +550,7 @@
           <div class="sub-panel">
             <label>🏷️ バージョン番号 ＆ 完了通知</label>
             <label>次回リリースバージョン（カンマ区切り自動カウントアップ）</label>
-            <input type="text" id="nextVersionInput" value="ver,27,1,1" oninput="autoSaveAll()">
+            <input type="text" id="nextVersionInput" value="ver,27,1,3" oninput="autoSaveAll()">
             <label>Discord Webhook 通知URL（任意）</label>
             <input type="text" id="discordWebhook" placeholder="https://discord.com/api/webhooks/..." oninput="autoSaveAll()">
           </div>
@@ -576,7 +576,7 @@
 
 <div style="text-align:center; color:var(--muted); font-size:12px; padding:18px 0;">
   <div><a href="https://moazyaga-series-home.moazyaga.workers.dev/" style="color:var(--primary); text-decoration:none; font-weight:700;">← もあじゃがシリーズ ホームへ戻る</a></div>
-  <div style="margin-top:4px;">© もあじゃがシリーズ / Morejaga Series — <span id="footerVerText">ver,27,1,0</span></div>
+  <div style="margin-top:4px;">© もあじゃがシリーズ / Morejaga Series — <span id="footerVerText">ver,27,1,2</span></div>
 </div>
 
 <script>
@@ -608,13 +608,14 @@ let activeIssueNumber = null;
 let chatHistory = [];
 let lastChatPrompt = "";
 let offlineSyncQueue = [];
+let isProcessingOfflineQueue = false;
 let deferredInstallPrompt = null;
 let stats = { fixed: 0, released: 0, blocked: 0 };
 
 const I18N = {
   ja: {
     navHome: "🏠 ホーム", navTool: "🛠️ スタジオ",
-    seriesTag: "インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,0",
+    seriesTag: "インストール不要・index.html 1ファイル完結のAI自動バグ修復スタジオ ver,27,1,2",
     title: "もあじゃがバグRepairTool",
     homeDesc: "インストール不要・index.html 1ファイルだけで完結！手元のファイルをアップロードしても、GitHubリポジトリと連携しても使えます。「①ファイルを選ぶ → ②AIと相談・修正指示 → ③実行する」の3ステップだけでAIが自動修復します。",
     launchBtn: "🚀 新規作成",
@@ -624,7 +625,7 @@ const I18N = {
   },
   en: {
     navHome: "🏠 Home", navTool: "🛠️ Studio",
-    seriesTag: "Zero-Install Single-File Browser AI Bug Repair Studio ver,27,1,0",
+    seriesTag: "Zero-Install Single-File Browser AI Bug Repair Studio ver,27,1,2",
     title: "Morejaga Bug RepairTool",
     homeDesc: "No installation required—everything runs in a single index.html file! Upload local files directly or connect a GitHub repository. Chat with AI or run automated repairs in 3 simple steps.",
     launchBtn: "🚀 Create New",
@@ -635,7 +636,8 @@ const I18N = {
 };
 
 window.addEventListener("DOMContentLoaded", async () => {
-  document.getElementById("targetDate").value = new Date().toISOString().split("T")[0];
+  const today = new Date();
+  document.getElementById("targetDate").value = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
   restoreAllState();
   checkCrashCheckpoint();
   updateNetStatus();
@@ -654,6 +656,7 @@ window.addEventListener("DOMContentLoaded", async () => {
   document.getElementById("aiEngineMode").addEventListener("change", (e) => {
     document.getElementById("customApiKeyBox").classList.toggle("hidden", !e.target.value.startsWith("gemini") && !e.target.value.startsWith("openai"));
   });
+  if (navigator.onLine) processOfflineQueue();
 });
 
 // 新規リポジトリ名の日本語→半角英数字自動変換
@@ -770,7 +773,7 @@ async function pushLocalCodeToGithub() {
         headers,
         body: JSON.stringify({
           name: newName,
-          description: "Created by Morejaga Bug RepairTool ver,27,1,0",
+          description: "Created by Morejaga Bug RepairTool ver,27,1,2",
           auto_init: false,
           private: false
         })
@@ -817,7 +820,7 @@ async function pushLocalCodeToGithub() {
 
       const encoded = btoa(unescape(encodeURIComponent(item.content)));
       const bodyPayload = {
-        message: `${existingSha ? "update" : "add"}: ${item.path} via Morejaga RepairTool ver,27,1,0`,
+        message: `${existingSha ? "update" : "add"}: ${item.path} via Morejaga RepairTool ver,27,1,2`,
         content: encoded
       };
       if (existingSha) bodyPayload.sha = existingSha;
@@ -1141,6 +1144,7 @@ function autoSaveAll() {
     autoStopMin: document.getElementById("autoStopMin").value,
     repoRotationIndex,
     chatHistory: chatHistory.slice(-16),
+    offlineSyncQueue,
     stats
   };
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {}
@@ -1155,6 +1159,12 @@ function restoreAllState() {
     ["repoUrls","targetPaths","contextPaths","chatInstruction","ghToken","deployMode","nextVersionInput","aiEngineMode","customAiKey","minKeepRatio","protectedWords","discordWebhook","scheduleType","intervalMin","utcHour","utcMinute","autoStopMin"].forEach(k => {
       if (d[k] !== undefined && document.getElementById(k)) document.getElementById(k).value = d[k];
     });
+    if (Array.isArray(d.offlineSyncQueue)) {
+      offlineSyncQueue = d.offlineSyncQueue.filter(task =>
+        task && typeof task.targetUrl === "string" && Array.isArray(task.paths) &&
+        task.paths.every(path => typeof path === "string") && typeof task.userChat === "string"
+      );
+    }
     if (d.ghToken) document.getElementById("quickGhToken").value = d.ghToken;
     if (Array.isArray(d.homeCustomSites)) homeCustomSites = d.homeCustomSites;
     if (d.sourceMode) setSourceMode(d.sourceMode);
@@ -1477,33 +1487,55 @@ async function performAutonomousWebResearch(userPrompt, codeSnippet, token) {
   return researchNotes.length ? "\n" + researchNotes.join("\n") : "";
 }
 
-async function callAiEngine(prompt) {
-  const engine = document.getElementById("aiEngineMode").value;
+async function callAiEngine(prompt, engineOverride = null) {
+  const engine = engineOverride || document.getElementById("aiEngineMode").value;
   const key = document.getElementById("customAiKey").value.trim();
+  let r;
+
   if (engine.startsWith("gemini")) {
     if (!key) throw new Error("Gemini APIキーを入力してください");
-    const r = await safeFetch(`https://${HOST_GEM}/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
+    r = await safeFetch(`https://${HOST_GEM}/v1beta/models/gemini-2.5-flash:generateContent?key=${key}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
     });
-    const d = await r.json();
-    return d.candidates[0].content.parts[0].text.trim();
   } else if (engine.startsWith("openai")) {
     if (!key) throw new Error("OpenAI APIキーを入力してください");
-    const r = await safeFetch(`https://${HOST_OAI}/v1/chat/completions`, {
-      method: "POST", headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
+    r = await safeFetch(`https://${HOST_OAI}/v1/chat/completions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: "Bearer " + key },
       body: JSON.stringify({ model: "gpt-4o-mini", messages: [{ role: "user", content: prompt }] })
     });
-    const d = await r.json();
-    return d.choices[0].message.content.trim();
   } else {
-    const r = await safeFetch(`https://${HOST_AI}/openai`, {
-      method: "POST", headers: { "Content-Type": "application/json" },
+    r = await safeFetch(`https://${HOST_AI}/openai`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ model: "openai", messages: [{ role: "user", content: prompt }] })
     });
-    const d = await r.json();
-    return d.choices[0].message.content.trim();
   }
+
+  const raw = await r.text();
+  if (!r.ok) {
+    throw new Error(`AI応答エラー (HTTP ${r.status}): ${raw.slice(0, 180)}`);
+  }
+
+  let d = null;
+  try {
+    d = JSON.parse(raw);
+  } catch (e) {
+    if (raw.trim()) return raw.trim();
+    throw new Error("AIからの応答が空でした");
+  }
+
+  const text =
+    d?.choices?.[0]?.message?.content ??
+    d?.candidates?.[0]?.content?.parts?.[0]?.text ??
+    d?.output_text;
+
+  if (typeof text === "string" && text.trim()) return text.trim();
+
+  const apiErr = d?.error?.message || (typeof d?.error === "string" ? d.error : "");
+  throw new Error("AI応答の形式が想定外です: " + (apiErr || raw.slice(0, 180)));
 }
 
 function validateSafeCode(orig, fixed, path, customMinRatio = null) {
@@ -1576,7 +1608,7 @@ async function notifyWebhook(msg) {
   try {
     await fetch(wh, {
       method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: "🥔 **もあじゃがバグRepairTool ver,27,1,0**: " + msg })
+      body: JSON.stringify({ content: "🥔 **もあじゃがバグRepairTool ver,27,1,2**: " + msg })
     });
   } catch (e) {}
 }
@@ -1609,7 +1641,6 @@ async function runUploadedFileCycle() {
   const engine = document.getElementById("aiEngineMode").value;
   const userChat = document.getElementById("chatInstruction").value.trim() || lastChatPrompt;
   const maxRetries = engine.endsWith("high") ? 3 : 1;
-  const limit = engine.endsWith("high") ? 18000 : 5000;
 
   let ctxText = "";
   for (let i = 1; i < uploadedFiles.length; i++) {
@@ -1625,8 +1656,8 @@ async function runUploadedFileCycle() {
     log(`🤖 AIがコードを修復中...`);
     let fixed = "", errFeedback = "", passed = false;
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
-      const prompt = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${memText}${expHints}${webHints}${ctxText}\n${errFeedback ? "【前回エラー修正要求】" + errFeedback + "\n" : ""}【対象コード(${path})】\n${orig.slice(0, limit)}`;
-      fixed = (await callAiEngine(prompt)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
+      const prompt = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${memText}${expHints}${webHints}${ctxText}\n${errFeedback ? "【前回エラー修正要求】" + errFeedback + "\n" : ""}【対象コード(${path})】\n${orig}`;
+      fixed = (await callAiEngine(prompt, engine)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
 
       const blockReason = validateSafeCode(orig, fixed, path);
       if (!blockReason) { passed = true; break; }
@@ -1660,26 +1691,30 @@ async function runUploadedFileCycle() {
   }
 }
 
-async function runSingleSiteCycle() {
-  const targetUrl = getCurrentTargetRepoUrl();
-  const paths = document.getElementById("targetPaths").value.split(",").map(p => p.trim()).filter(Boolean);
+async function runSingleSiteCycle(queuedTask = null) {
+  const targetUrl = queuedTask?.targetUrl || getCurrentTargetRepoUrl();
+  const paths = queuedTask?.paths || document.getElementById("targetPaths").value.split(",").map(p => p.trim()).filter(Boolean);
   const ctxPaths = document.getElementById("contextPaths").value.split(",").map(p => p.trim()).filter(Boolean);
   const token = document.getElementById("ghToken").value.trim();
   const deployMode = document.getElementById("deployMode").value;
-  const engine = document.getElementById("aiEngineMode").value;
-  const userChat = document.getElementById("chatInstruction").value.trim() || lastChatPrompt;
-  const autoApproved = document.getElementById("autoApproveCheck").checked || /勝手に|許可|自動マージ/.test(userChat);
+  const selectedEngine = queuedTask?.engine || document.getElementById("aiEngineMode").value;
+  const engine = selectedEngine === "offline" && queuedTask ? "free-high" : selectedEngine;
+  const userChat = queuedTask ? queuedTask.userChat : (document.getElementById("chatInstruction").value.trim() || lastChatPrompt);
+  const autoApproved = document.getElementById("autoApproveCheck").checked;
   const maxRetries = engine.endsWith("high") ? 3 : 1;
-  const limit = engine.endsWith("high") ? 18000 : 5000;
 
   if (!targetUrl || paths.length === 0) {
     log("⚠️ ステップ1でGitHubリポジトリURLと対象ファイルを入力してください。");
     return;
   }
 
-  if (!navigator.onLine || engine === "offline") {
-    offlineSyncQueue.push({ targetUrl, paths, userChat, ts: Date.now() });
+  if (!navigator.onLine || (!queuedTask && engine === "offline")) {
+    const task = queuedTask || { targetUrl, paths, userChat, engine, ts: Date.now() };
+    if (queuedTask) offlineSyncQueue.unshift(task);
+    else offlineSyncQueue.push(task);
+    autoSaveAll();
     log(`📴 オフライン同期キューに保存しました（待機中: ${offlineSyncQueue.length}件）。オンライン復帰時に自動再開します。`);
+    if (navigator.onLine) await processOfflineQueue();
     return;
   }
 
@@ -1721,8 +1756,8 @@ async function runSingleSiteCycle() {
       log(`🤖 AIがコードを修復中...`);
       let fixed = "", errFeedback = "", passed = false;
       for (let attempt = 1; attempt <= maxRetries; attempt++) {
-        const prompt = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${memText}${expHints}${webHints}${ctxText}\n${errFeedback ? "【前回エラー修正要求】" + errFeedback + "\n" : ""}【対象コード(${path})】\n${orig.slice(0, limit)}`;
-        fixed = (await callAiEngine(prompt)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
+        const prompt = `あなたは優秀な修復AIです。指示および対話履歴の内容に従い、バグや不具合を修正した完全なコードのみを出力してください。Markdown記号(\`\`\`)や解説文は一切出力しないでください。\n【指示】${userChat || "バグ修正と品質向上"}${memText}${expHints}${webHints}${ctxText}\n${errFeedback ? "【前回エラー修正要求】" + errFeedback + "\n" : ""}【対象コード(${path})】\n${orig}`;
+        fixed = (await callAiEngine(prompt, engine)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
 
         saveCheckpoint("VERIFY", { targetUrl, path });
         const blockReason = validateSafeCode(orig, fixed, path);
@@ -1760,7 +1795,7 @@ async function runSingleSiteCycle() {
         const branch = "ai-fix-" + Date.now();
         await safeFetch(`${api}/git/refs`, { method: "POST", headers, body: JSON.stringify({ ref: "refs/heads/" + branch, sha: mainRef.object.sha }) });
         await safeFetch(`${api}/contents/${path}`, { method: "PUT", headers, body: JSON.stringify({ message: `fix: ${path} via Morejaga RepairTool`, content: encoded, sha: fd.sha, branch }) });
-        const prRes = await safeFetch(`${api}/pulls`, { method: "POST", headers, body: JSON.stringify({ title: `🤖 AI Auto-Fix: ${path}`, head: branch, base: "main", body: "もあじゃがバグRepairTool ver,27,1,0 による自動修復PR" }) });
+        const prRes = await safeFetch(`${api}/pulls`, { method: "POST", headers, body: JSON.stringify({ title: `🤖 AI Auto-Fix: ${path}`, head: branch, base: "main", body: "もあじゃがバグRepairTool ver,27,1,2 による自動修復PR" }) });
         const pr = await prRes.json();
         log(`🌿 専用ブランチとPR(#${pr.number})を作成しました。`);
         if (autoApproved && pr.number) {
@@ -1775,7 +1810,7 @@ async function runSingleSiteCycle() {
       if (activeIssueNumber && (deployMode === "direct" || autoApproved)) {
         await safeFetch(`${api}/issues/${activeIssueNumber}/comments`, {
           method: "POST", headers,
-          body: JSON.stringify({ body: `🤖 「もあじゃがバグRepairTool ver,27,1,0」により \`${path}\` の自動修復＆リリースが完了しました。` })
+          body: JSON.stringify({ body: `🤖 「もあじゃがバグRepairTool ver,27,1,2」により \`${path}\` の自動修復＆リリースが完了しました。` })
         });
         log(`💬 Issue #${activeIssueNumber} に解決完了コメントを投稿しました。`);
         activeIssueNumber = null;
@@ -1809,29 +1844,37 @@ async function runSingleSiteCycle() {
   } catch (e) {
     log("❌ エラー: " + e.message);
   } finally {
-    rotateNextRepo();
+    if (!queuedTask) rotateNextRepo();
   }
 }
 
 async function processOfflineQueue() {
-  if (!offlineSyncQueue.length) return;
-  log(`🔄 オンライン復帰を検知！待機していた ${offlineSyncQueue.length}件の同期タスクを再開します...`);
-  offlineSyncQueue = [];
-  await runSingleSiteCycle();
+  if (!navigator.onLine || !offlineSyncQueue.length || isProcessingOfflineQueue) return;
+  isProcessingOfflineQueue = true;
+  try {
+    log(`🔄 オンライン復帰を検知！待機していた ${offlineSyncQueue.length}件の同期タスクを再開します...`);
+    while (navigator.onLine && offlineSyncQueue.length) {
+      const task = offlineSyncQueue.shift();
+      autoSaveAll();
+      await runSingleSiteCycle(task);
+    }
+  } finally {
+    isProcessingOfflineQueue = false;
+  }
 }
 
 async function selfRepairCurrentApp() {
   const userChat = document.getElementById("chatInstruction").value.trim() || lastChatPrompt;
-  const autoApproved = document.getElementById("autoApproveCheck").checked || /勝手に|許可/.test(userChat);
+  const autoApproved = document.getElementById("autoApproveCheck").checked;
   if (!autoApproved) {
     log("🛡️ 安全のため「事前許可モード」にチェックを入れてから実行してください。");
     return;
   }
   log("🧬 このツール自身の自己修復を開始します...");
   const origHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
-  const prompt = `あなたは「もあじゃがバグRepairTool」の自己進化AIです。以下のHTML全体の機能を維持しつつ、指示に従って改善した完全なHTMLのみを出力してください。\n【指示】${userChat || "内部処理の最適化とバグ修正"}\n【現在のHTML】\n${origHtml.slice(0, 22000)}`;
+  const prompt = `あなたは「もあじゃがバグRepairTool」の自己進化AIです。以下のHTML全体の機能を維持しつつ、指示に従って改善した完全なHTMLのみを出力してください。\n【指示】${userChat || "内部処理の最適化とバグ修正"}\n【現在のHTML】\n${origHtml}`;
   try {
-    const fixedHtml = (await callAiEngine(prompt)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
+    const fixedHtml = (await callAiEngine(prompt, document.getElementById("aiEngineMode").value)).replace(/^```[a-z]*\n?/i, "").replace(/```$/i, "").trim();
     const gateErr = validateSafeCode(origHtml, fixedHtml, "index.html", 0.70);
     if (gateErr) { log("🛡️ 自己修復を中止しました: " + gateErr); return; }
     const requiredIds = ["homeView", "toolView", "logBox", "repoUrls", "chatInstruction"];
@@ -1921,7 +1964,7 @@ function startSchedule() {
     const d = document.getElementById("targetDate").value, h = +document.getElementById("targetHour").value, m = +document.getElementById("targetMinute").value;
     log(`📅 ${d} ${h}:${String(m).padStart(2,"0")} の予約実行を開始しました`);
     mainTimerId = setInterval(() => {
-      const n = new Date(), ts = n.toISOString().split("T")[0], k = `${d}-${h}-${m}`;
+      const n = new Date(), ts = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`, k = `${d}-${h}-${m}`;
       if (ts === d && n.getHours() === h && n.getMinutes() === m && lastTriggeredKey !== k) { lastTriggeredKey = k; runSingleSiteCycle(); }
     }, 5000);
   }
